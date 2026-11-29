@@ -116,7 +116,10 @@ button {
   gap: 14px;
   padding: 15px 22px;
   display: flex;
-  position: relative;
+  position: fixed;
+  top: 38px;
+  right: clamp(24px, 6vw, 92px);
+  transition: background .3s, color .3s, border-color .3s;
 }
 
 .menu-button i, .menu-button i:after {
@@ -134,6 +137,30 @@ button {
 
 .menu-button[aria-expanded="true"] i {
   transform: rotate(45deg);
+}
+
+.site-header.menu-open .brand {
+  color: var(--paper);
+}
+
+.site-header.menu-open .brand-mark {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.site-header.menu-open .brand-label {
+  border-color: #ffffff4d;
+}
+
+.site-header.menu-open .menu-button {
+  background: #151515b3;
+  color: var(--paper);
+  border-color: #ffffff33;
+}
+
+.site-header.menu-open .menu-button i,
+.site-header.menu-open .menu-button i:after {
+  background: var(--paper);
 }
 
 .menu-panel {
@@ -173,7 +200,7 @@ button {
 
 .menu-panel > a small {
   font: 400 10px var(--mono);
-  color: #777;
+  color: #8a8a8a;
 }
 
 .menu-panel > a:hover {
@@ -182,7 +209,7 @@ button {
 
 .menu-panel p {
   text-align: right;
-  color: #777;
+  color: #8a8a8a;
   font: 400 10px/1.8 var(--mono);
   letter-spacing: .12em;
   position: absolute;
@@ -235,7 +262,6 @@ button {
 .hero h1 {
   font: 500 clamp(70px,8vw,134px)/.85 var(--display);
   letter-spacing: -.055em;
-  white-space: nowrap;
   margin: 22px 0 28px;
 }
 
@@ -371,7 +397,7 @@ button {
 }
 
 .scroll-cue {
-  color: #999;
+  color: #63635e;
   font: 400 8px var(--mono);
   letter-spacing: .17em;
   flex-direction: column;
@@ -414,12 +440,12 @@ button {
   margin: 54px 0 80px;
 }
 
-.word-reveal span {
+.js .word-reveal span {
   color: #bbbcb6;
   transition: color .7s;
 }
 
-.word-reveal span.on {
+.js .word-reveal span.on {
   color: var(--ink);
 }
 
@@ -520,7 +546,7 @@ button {
 }
 
 .work-heading .section-tag {
-  color: #777;
+  color: #8a8a8a;
   grid-column: 1 / -1;
 }
 
@@ -557,6 +583,10 @@ button {
 
 .project-reverse .project-visual {
   order: 2;
+}
+
+.project-single {
+  grid-template-columns: 1fr;
 }
 
 .project-visual {
@@ -686,12 +716,12 @@ button {
 }
 
 .project-info li b {
-  color: #626262;
+  color: #8a8a8a;
   font: 400 9px var(--mono);
 }
 
 .tags {
-  color: #6f6f6f;
+  color: #8a8a8a;
   max-width: 620px;
   font: 400 9px/2 var(--mono);
   letter-spacing: .08em;
@@ -802,13 +832,13 @@ button {
   display: flex;
 }
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transition: opacity .85s, transform .85s cubic-bezier(.2, .7, .2, 1);
   transform: translateY(28px);
 }
 
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: none;
 }
@@ -842,6 +872,11 @@ button {
 @media (width <= 900px) {
   .site-header {
     padding: 24px;
+  }
+
+  .menu-button {
+    top: 24px;
+    right: 24px;
   }
 
   .brand-label {
@@ -993,8 +1028,8 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .word-reveal span { color: var(--ink); transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .word-reveal span { color: var(--ink); transition: none; }
   .marquee-track { animation: none; }
   .hero-role b, .scroll-cue span:after { animation: none; }
 }

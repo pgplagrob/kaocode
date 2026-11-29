@@ -109,8 +109,8 @@ export default function Home() {
           <h2>Systems built<br />for <em>real operations.</em></h2>
           <p>Two ongoing full-stack products designed around complex workflows, useful automation and maintainable systems.</p>
         </div>
-        {projects.map((project, index) => <article key={project.number} className={`project reveal ${index ? "project-reverse" : ""} grid`}>
-          <ProjectVisual kind={project.visual} number={project.number} />
+        {projects.map((project, index) => <article key={project.number} className={`project reveal ${project.visual === "excel" ? `grid ${index ? "project-reverse" : ""}` : "project-single"}`}>
+          {project.visual === "excel" && <ProjectVisual kind={project.visual} number={project.number} />}
           <div className="project-info">
             <div className="meta flex flex-wrap items-center">
               <Badge variant="outline" className="border-white/20 bg-transparent px-3 py-1.5 font-mono text-[9px] tracking-widest text-zinc-400">{project.category}</Badge>
