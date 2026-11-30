@@ -45,8 +45,10 @@ export default defineConfig(async ({ command }) => {
 
   return {
     server: {
+      // Cloudflare Quick Tunnels use a changing subdomain under this host.
+      allowedHosts: [".trycloudflare.com", "terminal.local"],
       ...(managedLinux
-        ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }
+        ? { host: "0.0.0.0" }
         : {}),
       ...(isCodexSeatbeltSandbox
         ? { watch: { useFsEvents: false, usePolling: true } }
