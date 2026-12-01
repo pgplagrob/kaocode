@@ -43,14 +43,14 @@ Open the local URL printed in the terminal. The development command runs the pro
 
 ## Available commands
 
-| Command | Purpose |
-| --- | --- |
-| `bun run dev` | Start the local development server. |
-| `bun run build` | Build the production bundle with the verified Vinext build script. |
-| `bun run start` | Start the built Worker locally through Wrangler. Run `bun run build` first. |
-| `bun run lint` | Run ESLint, excluding generated build output. |
-| `bun run db:generate` | Generate Drizzle migration files after changing the database schema. |
-| `bun run install:ci` | Install dependencies with the repository's CI installer when a reproducible npm install is required. |
+| Command                 | Purpose                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `bun run dev`         | Start the local development server.                                                                  |
+| `bun run build`       | Build the production bundle with the verified Vinext build script.                                   |
+| `bun run start`       | Start the built Worker locally through Wrangler. Run `bun run build` first.                        |
+| `bun run lint`        | Run ESLint, excluding generated build output.                                                        |
+| `bun run db:generate` | Generate Drizzle migration files after changing the database schema.                                 |
+| `bun run install:ci`  | Install dependencies with the repository's CI installer when a reproducible npm install is required. |
 
 For an npm-based environment, replace `bun run` with `npm run` where the script is available. The repository's normal workflow remains Bun-based.
 
@@ -118,3 +118,5 @@ Then check the page at desktop and mobile widths, open and close the navigation 
 
 - [`UX_AUDIT.md`](UX_AUDIT.md) — accessibility and interaction audit notes.
 - [`CHANGELOG.md`](CHANGELOG.md) — tracked implementation changes.
+
+test
